@@ -338,7 +338,10 @@
       ALL = students; LOADED = true;
       updateStats(ALL);
       populateFilters(ALL);
-      renderCards(ALL);
+      // QR codes on diplomas link here with ?q=<graduate name>
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) document.getElementById('searchInput').value = q;
+      renderCards(q ? applyFilters(ALL) : ALL);
     }).catch(err => {
       console.error(err);
       document.getElementById('resultCount').textContent = '';
