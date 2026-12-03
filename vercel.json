@@ -33,6 +33,11 @@
   ],
   "redirects": [
     {
+      "source": "/binaa/",
+      "destination": "https://www.eiast.se/binaa",
+      "permanent": true
+    },
+    {
       "source": "/binaa",
       "destination": "https://www.eiast.se/binaa",
       "permanent": true
