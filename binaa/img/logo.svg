@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="شعار تجمّع رجال العلم والبناء: كتاب مفتوح فوق صفّين من الطابوق بألوان علم العراق">
+  <rect width="120" height="120" fill="#ffffff"/>
+  <!-- the open book: knowledge, in the green of the takbir -->
+  <path d="M58 30 C47 22 31 21 16 25 L16 66 C31 62 47 63 58 71 Z" fill="#007a3d"/>
+  <path d="M62 30 C73 22 89 21 104 25 L104 66 C89 62 73 63 62 71 Z" fill="#007a3d"/>
+  <!-- two courses of brick in running bond: building, in the red and black of the flag -->
+  <rect x="12" y="78" width="30" height="13" fill="#ce1126"/>
+  <rect x="45" y="78" width="30" height="13" fill="#ce1126"/>
+  <rect x="78" y="78" width="30" height="13" fill="#ce1126"/>
+  <rect x="12" y="94" width="13.5" height="13" fill="#000000"/>
+  <rect x="28.5" y="94" width="30" height="13" fill="#000000"/>
+  <rect x="61.5" y="94" width="30" height="13" fill="#000000"/>
+  <rect x="94.5" y="94" width="13.5" height="13" fill="#000000"/>
+</svg>

@@ -1,3 +1,4 @@
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 # Site videos are served by Vercel, which receives LFS pointers, so they stay plain files
 media/*.mp4 -filter -diff -merge -text binary
+binaa/img/*.mp4 -filter -diff -merge -text binary
