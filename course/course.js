@@ -130,6 +130,7 @@
           <button class="btn">دخول</button>
         </form>
         <p class="err" id="e" role="alert"></p>
+        <p class="muted small"><b>دفعت للتو؟</b> اكتب البريد نفسه الذي كتبته في صفحة الدفع، فتجد الدورة مفتوحة لك.</p>
         <p class="muted small">لم تشترك بعد؟ <a href="${C.salesPage}">تعرّف على الدورة</a></p>
         <p class="muted small">${TERMS}</p>
       </section>`;

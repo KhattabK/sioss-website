@@ -12,14 +12,14 @@
   // A sessionStorage flag only: no identifier is stored and nothing follows the visitor.
   var entry = false;
   try { if (!sessionStorage.getItem('sioss:visit')) { sessionStorage.setItem('sioss:visit', '1'); entry = true; } } catch (e) {}
-  function send(event) {
+  function send(event, tag) {
     try {
       fetch(ENDPOINT, {
         method: 'POST', keepalive: true,
         headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({
           event: event,
-          path: cut(location.pathname, 200),
+          path: cut(location.pathname + (tag || ''), 200),
           referrer: cut(ref, 120),
           utm_source: cut(q.get('utm_source'), 60),
           utm_campaign: cut(q.get('utm_campaign'), 60),
@@ -56,7 +56,10 @@
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');
-    // Pay buttons: the buy box, the first-screen and bottom-bar buttons, Stripe links and WhatsApp (Zain Cash / Qi Card).
-    if (a && (a.id === 'buyBtn' || a.id === 'heroBuy' || a.hasAttribute('data-buy') || /buy\.stripe\.com|wa\.me\//.test(a.href))) send('buy_click');
+    // Pay buttons: the buy box, the first-screen and bottom-bar buttons and Stripe links.
+    // WhatsApp (Zain Cash / Qi Card) clicks carry '#wa' on the path, so the two ways to pay can be compared
+    // (page_views.event only allows 'view' and 'buy_click').
+    if (a && /wa\.me\//.test(a.href)) send('buy_click', '#wa');
+    else if (a && (a.id === 'buyBtn' || a.id === 'heroBuy' || a.hasAttribute('data-buy') || /buy\.stripe\.com/.test(a.href))) send('buy_click');
   }, true);
 })();

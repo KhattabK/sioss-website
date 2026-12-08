@@ -243,7 +243,7 @@
         <li><b>وصول دائم مدى الحياة:</b> ادفع مرة واحدة وارجع إلى الدورة وتحديثاتها متى شئت</li>
       </ul>
       <a class="btn" id="buyBtn" href="tactics/">اشترك وابدأ الآن</a>
-      <small id="buyNote">تسجّل ببريدك الإلكتروني أولاً، ثم تدفع بالبطاقة دفعاً آمناً عبر Stripe.</small>
+      <small id="buyNote">تدفع بالبطاقة دفعاً آمناً عبر Stripe، ثم تدخل إلى الدورة بالبريد نفسه الذي كتبته عند الدفع.</small>
       <small class="terms" style="display:block;margin-top:8px;color:var(--text-muted)">الاشتراك شخصي لصاحب البريد وحده، ويعمل على جهاز واحد في الوقت نفسه. مشاركة الحساب أو نشر المحتوى تؤدي إلى إيقاف الاشتراك دون استرداد المبلغ.</small>
     </div>
     <div>
@@ -274,6 +274,15 @@
     const b = document.getElementById("buyBtn");
     b.href = wa; b.target = "_blank"; b.rel = "noopener"; b.textContent = "سجّل اهتمامك عبر واتساب";
     document.getElementById("buyNote").textContent = "الدفع بالبطاقة يُفتح قريباً. راسلنا الآن لنحجز لك مقعدك.";
+  } else {   // pay first: Stripe asks for the email, and the webhook opens the course for that email
+    const b = document.getElementById("buyBtn");
+    b.href = SIOSS_COURSE.stripeLink;
+    const w = document.createElement("a");
+    w.className = "btn wa"; w.target = "_blank"; w.rel = "noopener";
+    w.href = "https://wa.me/" + SIOSS_COURSE.whatsapp + "?text=" + encodeURIComponent("السلام عليكم، أرغب بالاشتراك في " + SIOSS_COURSE.title + (SIOSS_COURSE.priceText ? " (" + SIOSS_COURSE.priceText + ")" : "") + " وأريد الدفع بزين كاش أو كي كارد.");
+    w.textContent = "لا أملك بطاقة: ادفع بزين كاش أو كي كارد عبر واتساب";
+    w.style.cssText = "display:block;margin-top:10px;background:#1fa855;box-shadow:none";
+    b.insertAdjacentElement("afterend", w);
   }
 </script>
 <script src="/buy-bar.js"></script>
