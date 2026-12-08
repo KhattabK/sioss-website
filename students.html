@@ -243,8 +243,9 @@
 
     function yearFromDate(d) {
       if (!d) return null;
-      const parts = d.split('/');
-      return parts.length === 3 ? parts[2] : null;
+      // MM/DD/YYYY, or a course period such as "29-11-2026 – 12-1-2027" (year = the last one)
+      const years = String(d).match(/\d{4}/g);
+      return years ? years[years.length - 1] : null;
     }
 
     function badgeClass(course) {
